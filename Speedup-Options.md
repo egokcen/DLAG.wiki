@@ -9,7 +9,7 @@ In the absence of parallelization, cross-validation is the ultimate speed
 bottleneck. If further speed-up is desired, one can consider the following
 options:
 
-### 1) Adjust `'segLength'` and `'binWidth'`, as described **Fitting Options**.
+### 1) Adjust `'segLength'` and `'binWidth'`, as described in **Fitting Options**.
 
 ### 2) Use a smaller state dimensionality, either across or within areas.
 
