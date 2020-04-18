@@ -160,12 +160,12 @@ necessarily in order):
 Throughout cross-validation, many candidate models will inevitably find
 spurious across-group signals. In these cases, it can take many EM iterations
 for delays to converge, with little benefit. Thus, fixing delays at `0` (see
-the explanation of `'learnDelays'` in **DLAG Fitting Options**) can provide run time benefits during
+the explanation of `'learnDelays'` in **Fitting Options**) can provide run time benefits during
 cross-validation. After an optimal model is identified in this manner, sweep
 over a small range of across-group dimensionalities around the optimal point,
 but allow delays to be learned. To provide further speed up, you can initialize
 these models with the parameters of their zero-delay counterparts (see
-explanation of `'init_method'` **DLAG Fitting Options**).
+explanation of `'init_method'` **Fitting Options**).
 
 (Aside: Assuming delays are truly present, zero-delay models might require
 more across-group latent variables to explain the data than their delayed
