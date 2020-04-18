@@ -1,3 +1,5 @@
+# How to get started
+
 Look at `example_dlag.m` and `example_pcca.m`
 
 These scripts include comprehensive demonstrations of exploratory data analysis and model selection / cross validation.
