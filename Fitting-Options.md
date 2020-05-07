@@ -96,12 +96,9 @@ For those who have used the Yu Lab's implementation of GPFA and/or TD-GPFA, many
 
    There are two advantages to using a larger bin width:
 
-   - A larger bin width means larger spike counts. The larger the
-     counts are, the better the square-root transform stabilizes the
-     variance of Poisson-distributed counts (see Kihlberg et al.,
-     1972). Recall that all methods here assume stationary observation noise.
-     Using a larger bin width is particularly important when firing rates are
-     low across the neural population.
+   - A larger bin width means larger spike counts. Using a larger bin width
+     is particularly important when firing rates are low across the neural 
+     population.
 
    - A larger bin width also means fewer timesteps in each trial. This
      makes the code run faster. Furthermore, a smaller `'segLength'`
