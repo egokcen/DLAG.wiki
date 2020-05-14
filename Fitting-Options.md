@@ -4,23 +4,7 @@ For those who have used the Yu Lab's implementation of GPFA and/or TD-GPFA, many
 
 ## Knobs in the preprocessing of data
 
-### 1) Data format (continuous-valued or spiking data) (`'datFormat'`)
-
-   The user has the option of inputting continuous-valued data:
-   ```matlab
-   result = fit_dlag(runIdx, dat, 'datFormat', 'seq');
-   ```
-   or spikes in 1ms time bins:
-
-   ```matlab
-   result = fit_dlag(runIdx, dat, 'datFormat', 'spikes');
-   ```
-
-   Continuous-valued data can be data of any modality that the user has already
-   preprocessed. Spiking data will be further preprocessed and converted to
-   binned spike counts.
-
-### 2) Segment length (`'segLength'`)
+### 1) Segment length (`'segLength'`)
 
    Like GPFA, the time required for fitting a DLAG model scales roughly with
    `T^3`, where `T` is the number of timesteps in the longest trial.
@@ -78,7 +62,7 @@ For those who have used the Yu Lab's implementation of GPFA and/or TD-GPFA, many
    typically choose a `'segLength'` that minimizes the amount of
    overlap in view of the distribution of original trial lengths.
 
-### 3) Sample period or spike bin width (`'binWidth'`)
+### 2) Sample period or spike bin width (`'binWidth'`)
    ```matlab
    result = fit_dlag(runIdx, dat, 'binWidth', 20);
    ```
