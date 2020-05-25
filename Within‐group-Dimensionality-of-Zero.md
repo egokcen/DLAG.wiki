@@ -16,6 +16,6 @@ within-group latents for group 2 (since they don't exist).
 
 NOTE: Zero **across-group** dimensionality is currently unsupported by `fit_dlag.m`.
 However, zero across-group dimensionality can be explored in `fit_pcca.m`.
-A zero across-group pCCA model is equivalent to two independent Gaussian distributions
-fit to each group independently. A zero across-group DLAG model is equivalent to two
+A zero across-group pCCA model is equivalent to independent Gaussian distributions
+fit to each group independently. A zero across-group DLAG model is equivalent to
 independent GPFA models fit to each group independently.
