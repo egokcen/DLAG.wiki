@@ -13,3 +13,9 @@ observations in group 2 arises through its interaction with group 1. All
 parameters associated with group 2, such as `gamma_within{2}` or `eps_within{2}`,
 will be empty. The loading matrix, `C`, will not have any columns associated with
 within-group latents for group 2 (since they don't exist).
+
+NOTE: Zero **across-group** dimensionality is currently unsupported by `fit_dlag.m`.
+However, zero across-group dimensionality can be explored in `fit_pcca.m`.
+A zero across-group pCCA model is equivalent to two independent Gaussian distributions
+fit to each group independently. A zero across-group DLAG model is equivalent to two
+independent GPFA models fit to each group independently.
