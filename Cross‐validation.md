@@ -157,6 +157,8 @@ necessarily in order):
        within-group dimensionalities fixed (at either larger-than-needed values
        or their optimal values).
 
+Steps (4) and (5) can be carried out automatically using the helper function `leanCrossVal_dlag.m`
+
 Throughout cross-validation, many candidate models will inevitably find
 spurious across-group signals. In these cases, it can take many EM iterations
 for delays to converge, with little benefit. Thus, fixing delays at `0` (see
