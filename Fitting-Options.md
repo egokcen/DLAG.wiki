@@ -117,6 +117,12 @@ For those who have used the Yu Lab's implementation of GPFA and/or TD-GPFA, many
    option can be turned off by setting `'maxDelayFrac'` to `Inf`, in which case
    delays will be optimized in an unconstrained manner.
 
+### 3) Learn or fix observation model parameters (`'learnObs'`)
+   If desired, the DLAG observation parameters (`C`, `d`, and `R`) can be fixed at their initial values 
+   throughout the fitting procedure.
+   For example, `bootstrapGPparams.m` (see **Post-selection Inference**) sets `'learnObs'` to `false`.
+   By default, `'learnObs'` is `true`.
+
 ## Knobs that determine what/where data gets saved to disk or overwritten
 
 ### 1) Base directory where the directory `'mat_results'` will be created (`'baseDir'`)
