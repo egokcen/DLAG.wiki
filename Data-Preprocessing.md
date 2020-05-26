@@ -11,7 +11,7 @@ seq = getSeq(spikes, binWidth);
 non-overlapping bins of width `binWidth`), stored in `seq`. The format of `seq` is 
 compatible with all DLAG functions. See `getSeq` documentation for more details.
 
-### Notes on the choice of binWidth:
+### Notes on the choice of `binWidth`:
 
    - A larger bin width means larger spike counts. Using a larger bin width
      is particularly important when firing rates are low across the neural 
