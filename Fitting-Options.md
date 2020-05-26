@@ -13,7 +13,7 @@ For those who have used the Yu Lab's implementation of GPFA and/or TD-GPFA, many
    small number of unique trial lengths in the dataset, as well as
    having those unique trial lengths be small.
 
-   To speed up DLAG model fitting (by roughly 1.5 orders of
+   To speed up DLAG model fitting (by potentially orders of
    magnitude), we first segment the trials into many segments of the
    same length (`'segLength'`). The DLAG model parameters are fit
    using those segments.  We then take those fitted parameters and
