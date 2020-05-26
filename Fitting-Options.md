@@ -4,7 +4,7 @@ For those who have used the Yu Lab's implementation of GPFA and/or TD-GPFA, many
 
 ## Knobs in the preprocessing of data
 
-### 1) Segment length (`'segLength'`)
+### Segment length (`'segLength'`)
 
    Like GPFA, the time required for fitting a DLAG model scales roughly with
    `T^3`, where `T` is the number of timesteps in the longest trial.
@@ -61,39 +61,6 @@ For those who have used the Yu Lab's implementation of GPFA and/or TD-GPFA, many
    higher cross-validated prediction error). Thus, one should
    typically choose a `'segLength'` that minimizes the amount of
    overlap in view of the distribution of original trial lengths.
-
-### 2) Sample period or spike bin width (`'binWidth'`)
-   ```matlab
-   result = fit_dlag(runIdx, dat, 'binWidth', 20);
-   ```
-
-   For continuous-valued data, the `'binWidth'` argument specifies the sample
-   period at which the input data samples were acquired, or the bin width used
-   to count spikes. `'binWidth'` can be in any unit of time, but be consistent for
-   all temporal arguments. The precision at which timescales and delays can be
-   resolved will depend on the inherent temporal resolution of the recording
-   technique, as well as the sample period at which data was collected, or bin
-   width used to count spikes (see below for more on spike count bin width).
-
-   For spiking data, spikes are counted in non-overlapping bins. The bin width
-   (in ms) is thus also the time between adjacent timesteps.
-
-   There are two advantages to using a larger bin width:
-
-   - A larger bin width means larger spike counts. Using a larger bin width
-     is particularly important when firing rates are low across the neural 
-     population.
-
-   - A larger bin width also means fewer timesteps in each trial. This
-     makes the code run faster. Furthermore, a smaller `'segLength'`
-     (measured in number of timesteps) can be used to cover the same
-     amount of absolute time. Running time scales roughly with
-     `segLength^3`, subject to issues of overlap discussed above.
-
-     The drawback of a larger bin width is less temporal resolution.  We
-     recommend using the largest bin width possible that still gives
-     reasonable temporal resolution. We typically use `'binWidth'`
-     values of 20, 50, or 100 msec. The default `'binWidth'` is 20ms.
 
 ## Knobs in initialization of the fitting procedure
 
