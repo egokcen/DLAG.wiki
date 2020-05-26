@@ -9,7 +9,7 @@ In the absence of parallelization, cross-validation is the ultimate speed
 bottleneck. If further speed-up is desired, one can consider the following
 options:
 
-### 1) Adjust `'segLength'` and `'binWidth'`, as described in **Fitting Options**.
+### 1) Adjust `'segLength'`, as described in **Fitting Options**.
 
 ### 2) Use a smaller state dimensionality, either across or within areas.
 
@@ -28,7 +28,7 @@ options:
 
    Run time scales linearly with `'maxIters'`.
 
-### 4) Use a larger tolerance for delay/timescale convergence.
+### 4) Use a larger tolerance for parameter convergence.
 
    Tradeoff: EM might not have converged yet.
 
@@ -37,7 +37,8 @@ options:
    DLAG can determine EM convergence based on two criteria: (1) LL improves by
    less than a set tolerance after a certain number of iterations; and
    (2) Across-area delays and timescales change by less than a set tolerance
-   after a certain number of iterations.
+   after a certain number of iterations. Note that, by default, `em_dlag.m` uses only
+   criterion (1), and not criterion (2).
 
 ### 5) Adjust how frequently data log-likelihood is evaluated.
 
