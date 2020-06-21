@@ -20,7 +20,7 @@ options:
 
    Run time scales roughly with `xDim^3` (either within or across).
 
-### 3) Use fewer EM iterations (dangerous)
+### 3) Use fewer EM iterations (dangerous).
 
    Tradeoff: EM might not have converged yet.
 
