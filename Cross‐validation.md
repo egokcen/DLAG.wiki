@@ -211,10 +211,11 @@ counterparts. Hence the need to sweep over a small range around the optimal
 zero-delay model.)
 
 ## Safeguards against cross-validation pitfalls
-There are two sets of issues we need to safeguard against. The first is independent of
-of the use of heuristics, while the second is exacerbated by their use.
+There are two sets of cross-validation-related statistical issues that we 
+need to safeguard against. The first is independent of the use of heuristics,
+while the second is exacerbated by their use.
 
-1) High-variance estimates of dimensionality from cross-validated performance.
+1) **High-variance estimates of dimensionality from cross-validated performance.**
 This issue is not unique to DLAG, and in fact affects several probabilistic dimensionality
 reduction methods, including FA (cf. Williamson et al., 2016) and GPFA, which rely
 on cross-validated log-likelihood for model selection. To guard against this issue,
@@ -223,7 +224,7 @@ error, in addition to log-likelihood. Selecting the number of dimensions based o
 additional metrics reduces variance in dimensionality estimates, at the cost of biasing
 estimates toward smaller dimensionalities.
 
-2) Misclassification of within-group latents as across-group latents.
+2) **Misclassification of within-group latents as across-group latents.**
 Sub-optimal models, particularly those that are unable to fully capture within-group
 shared variance, risk using across-group dimensions to explain activity that is, in actuality,
 within-group activity. Adopting one or more of the above heuristics in place of full grid search,
@@ -242,4 +243,4 @@ only on the activity in *another* group. These metrics will only improve as the 
 that are added are truly across-group.
 
 All of these metrics are on display in `plotPerfvsDim_dlag.m`, `plotOrthPerfvsDim_dlag.m`,
-`getNumDim_dlag.m`.
+and `getNumDim_dlag.m`.
