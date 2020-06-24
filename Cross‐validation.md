@@ -114,7 +114,7 @@ Below are suggestions for improving scalability.
 ### Pre-DLAG: Static and/or single-area methods (strongly recommended)
 
 To bound the search range over DLAG across- and within-group dimensionalities, one
-can first apply statics and/or single-area dimensionality reduction methods to 
+can first apply static and/or single-area dimensionality reduction methods to 
 the data. These methods are relatively fast, and in practice, will provide
 estimates of data dimensionality similar to those given by DLAG.
 
@@ -140,7 +140,7 @@ dimensionalities can be largely decoupled (see the referenced
 paper for an explanation why) using the following approach: 
 1) Fix DLAG within-group dimensionalities to values larger than might be
        needed (based on application of static and/or single-area methods). 
-       Then sweep over the range of across-group dimensionalitied. So long as
+       Then sweep over the range of across-group dimensionalities. So long as
        *at least* as many within-group dimensions are used as needed to capture
        within-group shared variance over time, across-group latents will be
        correctly identified. Hence the optimal across-group dimensionality can
@@ -167,17 +167,31 @@ will attempt to fit (5+5+5)x5=75 DLAG models. Thus, this approach scales additiv
 of candidate models, rather than multiplicatively.
 
 ### Selection based on orthonormalized DLAG model performance (strongly recommended)
-Fit a DLAG model with more within- and across-group dimensions than you
-       think might be needed (based on application of static and/or single-area methods). Then,
-       orthonormalize trajectories according to different objectives. This
-       codepack provides a number of functions to help with this process (and
-       see `example_dlag.m`):
+During cross-validation, this codepack automatically assesses the performance of *orthonormalized* DLAG
+models, where the columns of the loading matrix `C` and certain submatrices are transformed to 
+orthonormal bases, and then performance is evaluated as a function of the number of orthonormal 
+dimensions retained in the model (analogous to 'reduced GPFA' in Yu *et al*., 2009).
 
-   - `pairwise_regress_dlag.m` predicts the activity in one group given the
-         activity in another group. The metrics R2orth or MSEorth (these metrics
-         are also computed during cross-validation) can give an estimate for the
-         number across-group dimensions, regardless of the number of
-         within-group dimensions included in the model.
+One can thus fit a DLAG model with more dimensions than needed, and then report dimensionalities 
+according to orthonormalized model performance. To view cross-validated performance as a function
+of dimensionality, run
+```matlab
+    plotOrthPerfvsDim_dlag(res);
+```
+where `res` holds the cross-validated results for a given model (see `example_dlag.m` for usage examples).
+Running 
+```matlab
+    dim = getNumDim_dlag(res);
+```
+reports two sets of values: 
+- `dim.across`: the smallest number of across-group dimensions required to predict observations 
+across groups, within one standard error of the best cross-validated performance.
+- `dim.all`: the smallest number of dimensions in each group, regardless of type, required to
+explain observations in that group, within one standard error of the best cross-validated 
+performance.
+
+One can then fit a DLAG model with within- and across-group dimensionalities suggested by `getNumDim_dlag.m`.
+This approach will fit a constant number of DLAG candidate models, regardless of data dimensionality.
 
 ### Fixing delays at 0 (less recommended)
 
@@ -196,4 +210,36 @@ more across-group latent variables to explain the data than their delayed
 counterparts. Hence the need to sweep over a small range around the optimal
 zero-delay model.)
 
-### Additional performance metrics as safeguards
+## Safeguards against cross-validation pitfalls
+There are two sets of issues we need to safeguard against. The first is independent of
+of the use of heuristics, while the second is exacerbated by their use.
+
+1) High-variance estimates of dimensionality from cross-validated performance.
+This issue is not unique to DLAG, and in fact affects several probabilistic dimensionality
+reduction methods, including FA (cf. Williamson et al., 2016) and GPFA, which rely
+on cross-validated log-likelihood for model selection. To guard against this issue,
+this codepack computes cross-validated variance explained and mean-squared reconstruction
+error, in addition to log-likelihood. Selecting the number of dimensions based on these
+additional metrics reduces variance in dimensionality estimates, at the cost of biasing
+estimates toward smaller dimensionalities.
+
+2) Misclassification of within-group latents as across-group latents.
+Sub-optimal models, particularly those that are unable to fully capture within-group
+shared variance, risk using across-group dimensions to explain activity that is, in actuality,
+within-group activity. Adopting one or more of the above heuristics in place of full grid search,
+while producing significant savings in computation and time, result in increased risk of running
+into this pitfall. Unfortunately, joint log-likelihood alone is not enough to 
+diagnose when such misclassification occurs: joint log-likelihood can still exhibit improved
+performance, even when across-group dimensions that continue to be added are misclassified.
+To guard against this issue, this codepack computes marginal and conditional performance
+metrics, in addition to joint metrics. These additional metrics are robust to model 
+misspecification. Marginal performance metrics include log-likelihood,
+variance explained, and mean-squared reconstruction error for each group individually. 
+While the joint performance might improve as misclassified latents are added to the model,
+the marginal (individual-group) performance will not improve for all groups. Conditional
+performance metrics are defined as the ability to predict one group's activity, conditioned
+only on the activity in *another* group. These metrics will only improve as the dimensions
+that are added are truly across-group.
+
+All of these metrics are on display in `plotPerfvsDim_dlag.m`, `plotOrthPerfvsDim_dlag.m`,
+`getNumDim_dlag.m`.
