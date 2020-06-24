@@ -243,4 +243,5 @@ only on the activity in *another* group. These metrics will only improve as the 
 that are added are truly across-group.
 
 All of these metrics are on display in `plotPerfvsDim_dlag.m`, `plotOrthPerfvsDim_dlag.m`,
-and `getNumDim_dlag.m`.
+and `getNumDim_dlag.m`, and are computed automatically when the user performs cross-validation
+via `fit_dlag.m` or `leanCrossVal_dlag.m`.
