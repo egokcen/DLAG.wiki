@@ -68,9 +68,12 @@ For those who have used the Yu Lab's implementation of GPFA and/or TD-GPFA, many
 
    The EM algorithm for fitting DLAG can be initialized in two ways:
 
-   - `‘pCCA’`  -  parameters are initialized using probabilistic canonical
-                correlation analysis (pCCA), described in (Bach & Jordan, 2005).
-                This is the default option.
+   - `‘static’` - parameters are initialized using static dimensionality reduction
+                methods. When `xDim_across > 0`, parameters are initialized using
+                probabilistic canonical correlation analysis (pCCA), described
+                in (Bach & Jordan, 2005). When `xDim_across = 0`, parameters
+                are initialized via independently fit factor analysis (FA)
+                models. This is the default option.
 
    - `‘params’`- parameters are initialized to a particular realization of DLAG
                 model parameters. For example, one may wish to continue training
