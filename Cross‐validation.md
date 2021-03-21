@@ -83,6 +83,13 @@ each fit to 4 cross-validation folds and once to all of the data together. Setti
 `numFolds` to `0` will avoid cross-validation: models will be fit only to all of the data
 together.
 
+To avoid fitting a DLAG model to all train data, set the `fitAll` option to `false`:
+```matlab
+    fit_dlag(runIdx, dat, 'numFolds', 4, 'xDims_across', 1:3, 'xDims_within', {1:3, 1:3}, 'fitAll', false);
+```
+Now, only 3x3x3x4=108 models will be fit. Then, one need only go back and fit the optimal
+model to all train data, if desired.
+
 ## Underdetermined Models
 
 `fit_dlag.m` will NOT train models for which the combined within- and across-group
@@ -132,83 +139,6 @@ time fitting insignificant DLAG models.
 Next, one can apply factor analysis (FA) or GPFA to each group separately.
 These single-area methods will give a rough upper bound on the combined
 within- and across-group dimensionality for each group.
-
-### Decoupled searches over across- and within-group dimensionalities (less recommended)
-
-During DLAG model selection, the search over within- and across-group 
-dimensionalities can be largely decoupled (see the referenced
-paper for an explanation why) using the following approach: 
-1) Fix DLAG within-group dimensionalities to values larger than might be
-       needed (based on application of static and/or single-area methods). 
-       Then sweep over the range of across-group dimensionalities. So long as
-       *at least* as many within-group dimensions are used as needed to capture
-       within-group shared variance over time, across-group latents will be
-       correctly identified. Hence the optimal across-group dimensionality can
-       be identified, largely decoupled from the search for the optimal
-       within-group dimensionalities. If within-group states are not interesting
-       for your application, then you can even stop at this point.
-
-2) Once the optimal across-group dimensionality is determined, one can
-       fix the across-group dimensionality at this optimal value, and then
-       sweep over within-group dimensionalities independently. Hold the other
-       within-group dimensionalities fixed (at either larger-than-needed values
-       or their optimal values).
-
-Steps (1) and (2) can be carried out automatically using the helper function `leanCrossVal_dlag.m`.
-Whereas 
-```matlab
-    fit_dlag(runIdx, dat, 'numFolds', 4, 'xDims_across', 1:5, 'xDims_within', {1:5, 1:5});
-```
-will attempt to fit 5x5x5x5=625 DLAG models, 
-```matlab
-    leanCrossVal_dlag(runIdx, dat, 'numFolds', 4, 'xDims_across', 1:5, 'xDims_within', {1:5, 1:5});
-```
-will attempt to fit (5+5+5)x5=75 DLAG models. Thus, this approach scales additively with the number
-of candidate models, rather than multiplicatively.
-
-### Selection based on orthonormalized DLAG model performance (strongly recommended)
-During cross-validation, this codepack automatically assesses the performance of *orthonormalized* DLAG
-models, where the columns of the loading matrix `C` and certain submatrices are transformed to 
-orthonormal bases, and then performance is evaluated as a function of the number of orthonormal 
-dimensions retained in the model (analogous to 'reduced GPFA' in Yu *et al*., 2009).
-
-One can thus fit a DLAG model with more dimensions than needed, and then report dimensionalities 
-according to orthonormalized model performance. To view cross-validated performance as a function
-of dimensionality, run
-```matlab
-    plotOrthPerfvsDim_dlag(res);
-```
-where `res` holds the cross-validated results for a given model (see `example_dlag.m` for usage examples).
-Running 
-```matlab
-    dim = getNumDim_dlag(res);
-```
-reports two sets of values: 
-- `dim.across`: the smallest number of across-group dimensions required to predict observations 
-across groups, within one standard error of the best cross-validated performance.
-- `dim.all`: the smallest number of dimensions in each group, regardless of type, required to
-explain observations in that group, within one standard error of the best cross-validated 
-performance.
-
-One can then fit a DLAG model with within- and across-group dimensionalities suggested by `getNumDim_dlag.m`.
-This approach will fit a constant number of DLAG candidate models, regardless of data dimensionality.
-
-### Fixing delays at 0 (less recommended)
-
-Throughout cross-validation, many candidate models will inevitably find
-spurious across-group signals. In these cases, it can take many EM iterations
-for delays to converge, with little benefit. Thus, fixing delays at `0` (see
-the explanation of `'learnDelays'` in **Fitting Options**) can provide run time benefits during
-cross-validation. After an optimal model is identified in this manner, sweep
-over a small range of across-group dimensionalities around the optimal point,
-but allow delays to be learned. To provide further speed up, you can initialize
-these models with the parameters of their zero-delay counterparts (see
-explanation of `'init_method'` **Fitting Options**).
-
-(Aside: Assuming delays are truly present, zero-delay models might require
-more across-group latent variables to explain the data than their delayed
-counterparts. Hence the need to sweep over a small range around the optimal
-zero-delay model.)
 
 ## Safeguards against cross-validation pitfalls
 There are two sets of cross-validation-related statistical issues that we 
