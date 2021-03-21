@@ -3,11 +3,10 @@
 DLAG uses many of the same runtime optimizations as the original GPFA code, and
 hence runs about as fast as it can. Runtime is comparable to GPFA, but
 inevitably slower due to additional structure and parameters in the DLAG model.
-On datasets of the size encountered in the reference noted above, we have found
-the time for DLAG model fitting to be on the order of minutes on a standard CPU.
-In the absence of parallelization, cross-validation is the ultimate speed
-bottleneck. If further speed-up is desired, one can consider the following
-options:
+Depending on the dataset size, DLAG fitting can take minutes to hours
+on a standard CPU. In the absence of parallelization, cross-validation is the 
+ultimate speed bottleneck. If further speed-up is desired, one can consider the
+following options:
 
 ### 1) Adjust `'segLength'`, as described in **Fitting Options**.
 
@@ -51,14 +50,14 @@ options:
 
 ### 6) For cross-validation, use the parallelization option.
 
-   How to do it: Set `‘parallelize’`, an optional argument to `fit_dlag.m`.
+   How to do it: Set `'parallelize'`, an optional argument to `fit_dlag.m`.
    The number of workers can be specified with the `'numWorkers'` option.
    Tailor this value to your machine's specifications. Don't use more workers
    than the number of physical cores in your machine.
 
    Each model and each cross-validation fold will be trained simultaneously
    in an independent thread. If more models need to be fitted than there are
-   workers, then models will be trained in batches of '`numWorkers'`.
+   workers, then models will be trained in batches of `'numWorkers'`.
 
 ## Note on the use of C/MEX code
 
