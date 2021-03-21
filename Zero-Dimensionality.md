@@ -35,14 +35,4 @@ a zero across-group pCCA model is equivalent to independent Gaussian
 distributions (with full-rank covariance matrices) fit to each group 
 independently.
 
-## Zero dimensionality in orthonormalized model performance
-Functions like `plotOrthPerfvsDim_dlag.m` and `getNumDim_dlag.m` can plot or
-return dimensionalities of `0`, even for models with non-zero within- and 
-across-group dimensionalities. In these contexts, the performance of a
-zero-dimensional model describes the ability to explain observations using 
-the mean parameter, `d`, alone. If `getNumDim_dlag.m` returns a dimensionality
-of `0`, for example, then the latent variables for that particular DLAG 
-model offer no (cross-validated) explanatory power above and beyond that
-provided by the mean parameter alone.
-
 ### **NOTE:** DLAG models with all within- and across-group dimensionalities set to `0` will be ignored by `fit_dlag.m`.
