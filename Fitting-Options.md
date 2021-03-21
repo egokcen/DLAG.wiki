@@ -87,7 +87,7 @@ For those who have used the Yu Lab's implementation of GPFA and/or TD-GPFA, many
 
 ### 2) Initial Gaussian process parameters
 
-   If `'init_method'` is set to `'pCCA'`, then the following arguments are relevant:
+   If `'init_method'` is set to `'static'`, then the following arguments are relevant:
 
    - '`startTau'` - All within- and across-group Gaussian process timescales will
                   be initialized to `'startTau'`, given in the same units of time
@@ -107,15 +107,12 @@ For those who have used the Yu Lab's implementation of GPFA and/or TD-GPFA, many
 ### 1) Learn or fix delays (`'learnDelays'`)
    DLAG automatically learns delays from data. However, if desired, delays
    can be fixed at their initial values throughout the fitting procedure.
-   For example, fixing delays at `0` can provide run time benefits during
-   cross-validation, when many models will inevitably find spurious across-group
-   signals. In these cases, it can take many EM iterations for delays to
-   converge, with little benefit. By default, `'learnDelays'` is `true`.
+By default, `'learnDelays'` is `true`.
 
-### 2) Maximum delay (`‘maxDelayFrac’`)
+### 2) Maximum delay (`'maxDelayFrac'`)
    This allows the user to bound the largest values the estimated delays can
-   take,as described in the Methods section of the reference above.
-   `‘maxDelayFrac’` is set by default to `0.5`, which means the magnitude of the
+   take, as described in the Methods section of the reference above.
+   `'maxDelayFrac'` is set by default to `0.5`, which means the magnitude of the
    largest allowed delay is `0.5` times the length of the shortest trial. This
    option can be turned off by setting `'maxDelayFrac'` to `Inf`, in which case
    delays will be optimized in an unconstrained manner.
