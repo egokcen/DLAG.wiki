@@ -11,8 +11,6 @@ included in this codepack address one of two broad questions:
 `groupBootstrapProminence.m` evaluates the prominence of each latent variable in the same way as `bootstrapProminence.m`. However, prominence is considered within each observation group individually (whereas `bootstrapProminence.m` considers all groups jointly). `groupBootstrapProminence.m` and `bootstrapProminence.m` provide complementary pieces of a broader story about the model.
        
 `findSharedDimCutoff.m` provides an indirect view of prominence. Given a DLAG loading matrix, it determines the minimum number of dimensions (regardless of type, i.e., within- or across-group) required to explain a certain proportion of the shared variance, across all groups jointly or within each group individually. These values are potentially less than the number of columns of the loading matrix, `C`.
-       
-Cross-validated performance of an orthonormalized DLAG model can also provide insight into the minimum number of across-group or within-group dimensions needed. (See **Cross-validation** for details.)
     
 ### 2. How uncertain are the parameter estimates?
     
