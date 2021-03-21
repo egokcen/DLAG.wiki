@@ -1,6 +1,6 @@
 # How to get started
 
-Look at `example_dlag.m` and `example_pcca.m`
+Look at `example_dlag.m`, `example_pcca.m`, and `example_fa.m`.
 
 These scripts include comprehensive demonstrations of exploratory data analysis, model selection / cross validation, and post-selection inference.
 
