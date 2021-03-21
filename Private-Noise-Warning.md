@@ -8,7 +8,7 @@ There are three possible causes:
 ### 1) Crosstalk between electrodes.  
    This can lead to different units having the same (or nearly the same) activity on each trial.
 
-   **Solution:** Remove units affected by crosstalk from `'dat'`.
+   **Solution:** Remove units affected by crosstalk.
 
 ### 2) The state dimensionality (xDim_across or xDim_within) is too large.
 
@@ -34,7 +34,7 @@ There are three possible causes:
    **Two possible solutions:**
    1) Do nothing.  The private variance is automatically capped at
       some minimum non-zero value.
-   2) Remove the offending unit from `'dat'`.
+   2) Remove the offending unit.
 
    For more about Heywood cases, see:
 
