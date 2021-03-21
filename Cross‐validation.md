@@ -116,62 +116,30 @@ within- and across-group dimensionalities, on 4 folds + all data together.
 
 Full grid search might be the ideal model selection strategy, but given finite 
 time and computational resources, more scalable model selection approaches are needed.
-Below are suggestions for improving scalability.
+We therefore recommend the following streamlined approach (for two groups):
 
-### Pre-DLAG: Static and/or single-area methods (strongly recommended)
 
-To bound the search range over DLAG across- and within-group dimensionalities, one
-can first apply static and/or single-area dimensionality reduction methods to 
-the data. These methods are relatively fast, and in practice, will provide
-estimates of data dimensionality similar to those given by DLAG.
+1. Apply factor analysis (FA) to each group separately, and use cross-validation to
+identify optimal FA dimensionalities for each group. See `example_dlag.m` and 
+`example_fa.m` for demonstrations on how to use FA in this manner. 
+2. Cross-validate candidate DLAG models such that the within- and across-group
+dimensionalities for each group are constrained to add up to the corresponding
+FA estimates. This approach collapses the model search space to one effective
+hyperparameter, greatly reducing the number of models that need to be considered.
+3. Limit the number of EM iterations with the `maxIters` optional argument.
+While limiting `maxIters` during fitting does affect the final DLAG parameter
+estimates (e.g., delays), we find that, in practice, cross-validation remains reliable.
 
-For example, one can apply pCCA first, and cross-validate to find the optimal pCCA 
-latent dimensionality (see `example_pcca.m` and/or `example_dlag.m`).  If the
-optimal pCCA model has 5 latent dimensions, one could limit the DLAG search range
-to models with, say, 3-8 across-group dimensions.
+Putting these points together, one might run something like:
+```matlab
+    xDims_grid = construct_xDimsGrid(xDim_total_fa);
+    fit_dlag(runIdx, dat, 'numFolds', numFolds, 'xDims_grid', xDims_grid, 'maxIters', 1000, 'fitAll', false);
+```
+where `xDim_total_fa` is an array of the FA dimensionality estimates for each group, and
+`construct_xDimsGrid()` is a helper function to construct a list of valid DLAG 
+models that satisfy the dimensionality constraints described above. 
+Under this streamlined approach, only `(min(xDim_total_fa)+1)*numFolds` need to be
+fitted (including a model with 0-across-group dimensionality).
+The model with optimal dimensionalities should later be fit to full EM convergence.
 
-Applying pCCA first (or any related static method) is also important
-to establish that there is any significant interaction between groups
-in the first place. If pCCA cross-validation returns 0 latent dimensions,
-then there is no significant interaction, and there is no need to spend
-time fitting insignificant DLAG models.
-
-Next, one can apply factor analysis (FA) or GPFA to each group separately.
-These single-area methods will give a rough upper bound on the combined
-within- and across-group dimensionality for each group.
-
-## Safeguards against cross-validation pitfalls
-There are two sets of cross-validation-related statistical issues that we 
-need to safeguard against. The first is independent of the use of heuristics,
-while the second is exacerbated by their use.
-
-1) **High-variance estimates of dimensionality from cross-validated performance.**
-This issue is not unique to DLAG, and in fact affects several probabilistic dimensionality
-reduction methods, including FA (cf. Williamson et al., 2016) and GPFA, which rely
-on cross-validated log-likelihood for model selection. To guard against this issue,
-this codepack computes cross-validated variance explained and mean-squared reconstruction
-error, in addition to log-likelihood. Selecting the number of dimensions based on these
-additional metrics reduces variance in dimensionality estimates, at the cost of biasing
-estimates toward smaller dimensionalities.
-
-2) **Misclassification of within-group latents as across-group latents.**
-Sub-optimal models, particularly those that are unable to fully capture within-group
-shared variance, risk using across-group dimensions to explain activity that is, in actuality,
-within-group activity. Adopting one or more of the above heuristics in place of full grid search,
-while producing significant savings in computation and time, result in increased risk of running
-into this pitfall. Unfortunately, joint log-likelihood alone is not enough to 
-diagnose when such misclassification occurs: joint log-likelihood can still exhibit improved
-performance, even when across-group dimensions that continue to be added are misclassified.
-To guard against this issue, this codepack computes marginal and conditional performance
-metrics, in addition to joint metrics. These additional metrics are robust to model 
-misspecification. Marginal performance metrics include log-likelihood,
-variance explained, and mean-squared reconstruction error for each group individually. 
-While the joint performance might improve as misclassified latents are added to the model,
-the marginal (individual-group) performance will not improve for all groups. Conditional
-performance metrics are defined as the ability to predict one group's activity, conditioned
-only on the activity in *another* group. These metrics will only improve as the dimensions
-that are added are truly across-group.
-
-All of these metrics are on display in `plotPerfvsDim_dlag.m`, `plotOrthPerfvsDim_dlag.m`,
-and `getNumDim_dlag.m`, and are computed automatically when the user performs cross-validation
-via `fit_dlag.m` or `leanCrossVal_dlag.m`.
+See `example_dlag.m` for a detailed demonstration.
