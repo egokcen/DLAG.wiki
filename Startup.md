@@ -1,7 +1,8 @@
 # How to get started
 
-Look at `example_dlag.m`, `example_pcca.m`, and `example_fa.m`.
+Execute `startup.m` to add all necessary dependencies to the Matlab path.
 
-These scripts include comprehensive demonstrations of exploratory data analysis, model selection / cross validation, and post-selection inference.
-
-Note: Matlab should be started in the current directory (DLAG) so that it executes `startup.m` automatically. Otherwise execute `startup.m` before attempting to run this code.
+Then to get familiar with the methods in this codepack and their usage, check out the
+`demo` directory. There, demo scripts provide comprehensive demonstrations
+of exploratory data analysis, model selection / cross validation, and post-selection
+inference.
